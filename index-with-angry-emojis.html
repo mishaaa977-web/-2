@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Лека нощ</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(135deg, #0f172a, #1e293b);
+      font-family: Arial, Helvetica, sans-serif;
+    }
+
+    .emojis {
+      position: fixed;
+      inset: 0;
+      overflow: hidden;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .emoji {
+      position: absolute;
+      bottom: -100px;
+      font-size: var(--size);
+      opacity: 0.75;
+      animation:
+        fly var(--duration) linear infinite,
+        shake 0.45s ease-in-out infinite alternate;
+      animation-delay: var(--delay);
+      filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.35));
+    }
+
+    .message {
+      position: relative;
+      z-index: 2;
+      margin: 24px;
+      padding: 28px 34px;
+      max-width: 900px;
+      color: white;
+      text-align: center;
+      font-size: clamp(2rem, 8vw, 4.5rem);
+      font-weight: 800;
+      line-height: 1.15;
+      background: rgba(15, 23, 42, 0.72);
+      border: 2px solid rgba(255, 255, 255, 0.22);
+      border-radius: 24px;
+      backdrop-filter: blur(7px);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+      text-shadow: 3px 3px 8px rgba(0, 0, 0, 0.7);
+      animation: appear 0.8s ease-out;
+    }
+
+    @keyframes fly {
+      0% {
+        transform: translateY(0) rotate(0deg);
+      }
+
+      100% {
+        transform: translateY(-125vh) rotate(720deg);
+      }
+    }
+
+    @keyframes shake {
+      from {
+        margin-left: -18px;
+      }
+
+      to {
+        margin-left: 18px;
+      }
+    }
+
+    @keyframes appear {
+      from {
+        opacity: 0;
+        transform: scale(0.8);
+      }
+
+      to {
+        opacity: 1;
+        transform: scale(1);
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="emojis" id="emojis"></div>
+
+  <main class="message">
+    Ти си смотаняк, лека нощ 😡
+  </main>
+
+  <script>
+    const container = document.getElementById("emojis");
+    const angryEmojis = ["😡", "🤬", "😠", "👿"];
+
+    for (let i = 0; i < 30; i++) {
+      const emoji = document.createElement("span");
+      emoji.className = "emoji";
+      emoji.textContent =
+        angryEmojis[Math.floor(Math.random() * angryEmojis.length)];
+
+      emoji.style.left = `${Math.random() * 100}%`;
+      emoji.style.setProperty("--size", `${35 + Math.random() * 55}px`);
+      emoji.style.setProperty("--duration", `${5 + Math.random() * 7}s`);
+      emoji.style.setProperty("--delay", `${-Math.random() * 12}s`);
+
+      container.appendChild(emoji);
+    }
+  </script>
+</body>
+</html>
